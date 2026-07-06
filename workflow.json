@@ -1,0 +1,410 @@
+{
+  "name": "User Registeration",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "n8nUserAuth",
+        "formTitle": "Registration",
+        "formDescription": "Clients Info",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "First Name",
+              "placeholder": "Enter yr name"
+            },
+            {
+              "fieldLabel": "Last Name",
+              "placeholder": "Enter yr Last name"
+            },
+            {
+              "fieldLabel": "E-mail",
+              "fieldType": "email",
+              "placeholder": "Enter yr email"
+            },
+            {
+              "fieldLabel": "Asses",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "0-100"
+                  },
+                  {
+                    "option": "100-1000"
+                  },
+                  {
+                    "option": "1000+"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Message"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -944,
+        0
+      ],
+      "id": "f90c5001-b9ae-42d3-bfd6-35128ae065bc",
+      "name": "On form submission",
+      "webhookId": "80d657b3-509d-4caf-aae7-b378ca37f7c5"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "15R--bHkhtJhBsaT2PdZamMXnTpr_D9oYqEyoXergXy4",
+          "mode": "list",
+          "cachedResultName": "Cilent-Registration",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15R--bHkhtJhBsaT2PdZamMXnTpr_D9oYqEyoXergXy4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15R--bHkhtJhBsaT2PdZamMXnTpr_D9oYqEyoXergXy4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "First Name": "={{ $json['First Name'] }}",
+            "Last Name": "={{ $json['Last Name'] }}",
+            "E-mail": "={{ $json['E-mail'] }}",
+            "Asses": "={{ $json.Asses }}",
+            "Message": "={{ $json.Message }}",
+            "date": "={{ $now }}",
+            "Passed": "={{ $if($json['Asses']==\"0-100\",\"False\",\"True\") }}"
+          },
+          "matchingColumns": [
+            "E-mail"
+          ],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "E-mail",
+              "displayName": "E-mail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Asses",
+              "displayName": "Asses",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Passed",
+              "displayName": "Passed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -720,
+        0
+      ],
+      "id": "80dc6063-1165-46e7-a622-4d9682bd48ff",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8kOIGjigU6DSuZ9q",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9f6c2f38-09f7-41d6-851f-722ccc6012b1",
+              "leftValue": "={{ $json.Asses }}",
+              "rightValue": "0-100",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        -496,
+        0
+      ],
+      "id": "005b6dfd-e3a7-48fb-88dc-a8d52761a748",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "3300733a-807b-4ebf-89ca-618792456a5f",
+                    "leftValue": "={{ $json.Asses }}",
+                    "rightValue": "1000+",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "ee5cabb5-1aeb-4069-9d84-cd9d905fdf61",
+                    "leftValue": "={{ $json.Asses }}",
+                    "rightValue": "100-1000",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -272,
+        0
+      ],
+      "id": "c55c893a-16c1-4ecd-8daa-9c252f1fe0bc",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['E-mail'] }}",
+        "subject": "Call me plz",
+        "message": "=Hello  {{ $json['First Name'] }} {{ $json['Last Name'] }}!\n\n\nCal to offer u an opportunity.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -48,
+        128
+      ],
+      "id": "dcff42e9-7010-43d2-ae80-7684531df471",
+      "name": "Send a message1",
+      "webhookId": "efce43a2-9717-4775-bb67-17be3771fb5e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Cx26R5VvufoNpfqv",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['E-mail'] }}",
+        "subject": "Invitation to collaborate",
+        "message": "=Hello  {{ $json['First Name'] }} {{ $json['Last Name'] }}!\nWe’d love to collaborate with you, Mr.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -64,
+        -160
+      ],
+      "id": "8e0af780-2e6f-40fb-aec6-7586f23f5f4f",
+      "name": "Send a message",
+      "webhookId": "efce43a2-9717-4775-bb67-17be3771fb5e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Cx26R5VvufoNpfqv",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "First Name": "Ramin",
+          "Last Name": "Bagheri",
+          "E-mail": "rbagheri85@gmail.com",
+          "Asses": "1000+",
+          "Message": "t",
+          "submittedAt": "2026-07-05T02:54:28.888-04:00",
+          "formMode": "test",
+          "user": {
+            "id": "f74a5f2f-daa7-4b41-a63a-1a727da4fb09",
+            "email": "rbagheri85@gmail.com",
+            "firstName": "Ramin",
+            "lastName": "rbagheri85@gmail.com"
+          }
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "069b241d-54fd-4a13-9c46-ebf117cade45",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "320da0e95ef50f51b7c7aecce702138dc0ffbd1c5ed06ce273cb000ac31ebcc7"
+  },
+  "nodeGroups": [],
+  "id": "slVruVo0BcGpv407",
+  "tags": []
+}
