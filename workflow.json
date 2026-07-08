@@ -48,7 +48,7 @@
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.6,
       "position": [
-        -944,
+        -1200,
         0
       ],
       "id": "f90c5001-b9ae-42d3-bfd6-35128ae065bc",
@@ -161,7 +161,7 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -720,
+        -992,
         0
       ],
       "id": "80dc6063-1165-46e7-a622-4d9682bd48ff",
@@ -200,7 +200,7 @@
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.3,
       "position": [
-        -496,
+        -800,
         0
       ],
       "id": "005b6dfd-e3a7-48fb-88dc-a8d52761a748",
@@ -261,7 +261,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        -272,
+        -592,
         0
       ],
       "id": "c55c893a-16c1-4ecd-8daa-9c252f1fe0bc",
@@ -279,8 +279,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        -48,
-        128
+        -272,
+        112
       ],
       "id": "dcff42e9-7010-43d2-ae80-7684531df471",
       "name": "Send a message1",
@@ -296,18 +296,58 @@
       "parameters": {
         "sendTo": "={{ $json['E-mail'] }}",
         "subject": "Invitation to collaborate",
-        "message": "=Hello  {{ $json['First Name'] }} {{ $json['Last Name'] }}!\nWe’d love to collaborate with you, Mr.",
-        "options": {}
+        "emailType": "text",
+        "message": "=Hello  {{ $json['First Name'] }} {{ $json['Last Name'] }}!\nWe’d love to collaborate with you.\nLet's have a meeting! \n\nBest,\nRamin Bagheri",
+        "options": {
+          "appendAttribution": false
+        }
       },
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        -64,
-        -160
+        -288,
+        -112
       ],
       "id": "8e0af780-2e6f-40fb-aec6-7586f23f5f4f",
       "name": "Send a message",
       "webhookId": "efce43a2-9717-4775-bb67-17be3771fb5e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Cx26R5VvufoNpfqv",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -48,
+        0
+      ],
+      "id": "5359bd18-8b03-406d-9290-f2df6d819a84",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "sendTo": "rbagheri85@gmail.com",
+        "subject": "New registration",
+        "emailType": "text",
+        "message": "=new user:  {{ $('Append or update row in sheet').item.json['First Name'] }} {{ $('Append or update row in sheet').item.json['Last Name'] }}\nAsse: {{ $('Append or update row in sheet').item.json.Asses }}\nemail: {{ $('Append or update row in sheet').item.json['E-mail'] }}\nmessage: {{ $('Append or update row in sheet').item.json.Message }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        160,
+        0
+      ],
+      "id": "7afd8d2a-85c0-4d2c-9ab6-fbcc70843afe",
+      "name": "Send a message2",
+      "webhookId": "063c4743-f74e-4da4-a1e0-f116100ccdba",
       "credentials": {
         "gmailOAuth2": {
           "id": "Cx26R5VvufoNpfqv",
@@ -324,8 +364,8 @@
           "Last Name": "Bagheri",
           "E-mail": "rbagheri85@gmail.com",
           "Asses": "1000+",
-          "Message": "t",
-          "submittedAt": "2026-07-05T02:54:28.888-04:00",
+          "Message": "This is a test client!",
+          "submittedAt": "2026-07-06T07:57:32.920-04:00",
           "formMode": "test",
           "user": {
             "id": "f74a5f2f-daa7-4b41-a63a-1a727da4fb09",
@@ -391,6 +431,39 @@
           }
         ]
       ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -399,7 +472,7 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "069b241d-54fd-4a13-9c46-ebf117cade45",
+  "versionId": "7ba9897e-fbff-4cd9-8bc6-7ae60728c1a8",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "320da0e95ef50f51b7c7aecce702138dc0ffbd1c5ed06ce273cb000ac31ebcc7"
